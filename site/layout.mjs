@@ -58,11 +58,13 @@ function header(page) {
 </div></header>`;
 }
 
-function footer() {
+function footer(page) {
+  // Homepage only, so the credit is not repeated as a sitewide link.
+  const credit = page.file === 'index.html' ? '<span>Website by <a style="color:inherit" href="https://aimgrowth.in/" target="_blank" rel="noopener">AIM Growth</a></span>' : '';
   return `<footer class="site-footer"><div class="container footer-grid">
   <div class="footer-brand">${logoLink('footer-logo', true)}<p>Custom plastic cores for winding, roll support and protective packaging. Manufactured in Ahmedabad. Also manufacturing black pipes, supplying PVC and HDPE, and installing farm pipelines.</p><div class="footer-actions"><a class="btn btn-dark" href="tel:${business.phone}">${business.phoneLabel}</a><a class="btn btn-whatsapp" href="https://wa.me/${business.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></div><address>101, Shreenath Shoping Center, Nr. Bhumaria Kuva,<br>Lambha Turning, Narol-Aslali Road, Narol,<br>Ahmedabad, Gujarat, India</address></div>
   <nav class="footer-nav" aria-label="Footer navigation"><div><h2>Products</h2>${products.map(product => `<a href="${product.file}">${product.name}</a>`).join('')}</div><div><h2>Explore</h2><a href="farm-pipeline-installation-ahmedabad.html">Farm installation</a><a href="technical-resources.html">Buyer resources</a><a href="pipe-size-guide.html">Pipe size guide</a><a href="industries-served.html">Industries</a></div><div><h2>Company</h2><a href="about.html">About us</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact / Get a quote</a><a href="mailto:${business.email}">Email us</a></div></nav>
-</div><div class="container footer-contact"><a class="contact-email" href="mailto:${business.email}">${business.email}</a><a href="privacy.html">Privacy</a><button class="privacy-open" id="privacy-open" type="button" hidden>Privacy choices</button></div><div class="container footer-bottom"><span>&copy; 2026 Shree Keshar Plastic</span><span>Narol, Ahmedabad / Gujarat / India</span></div></footer>
+</div><div class="container footer-contact"><a class="contact-email" href="mailto:${business.email}">${business.email}</a><a href="privacy.html">Privacy</a><button class="privacy-open" id="privacy-open" type="button" hidden>Privacy choices</button></div><div class="container footer-bottom"><span>&copy; 2026 Shree Keshar Plastic</span><span>Narol, Ahmedabad / Gujarat / India</span>${credit}</div></footer>
 <section class="privacy-panel" id="privacy-choices" aria-labelledby="privacy-title" hidden><h2 id="privacy-title">Your privacy choices</h2><p>Allow optional analytics to help us understand visits and enquiries? The website and form work without it. Advertising tracking is off.</p><a href="privacy.html">Read our privacy notice</a><div class="cta-row"><button class="btn btn-outline" type="button" data-analytics-choice="reject">Reject analytics</button><button class="btn btn-primary" type="button" data-analytics-choice="allow">Allow analytics</button></div></section>
 <a class="floating-whatsapp" href="https://wa.me/${business.whatsapp}?text=Hello%20Shree%20Keshar%20Plastic%2C%20I%20would%20like%20to%20discuss%20a%20requirement." target="_blank" rel="noopener" aria-label="Discuss your requirement on WhatsApp">WhatsApp <span aria-hidden="true">&#8599;</span></a>`;
 }
@@ -112,7 +114,7 @@ ${header(page)}
 ${page.file !== 'index.html' ? `<nav class="breadcrumbs container" aria-label="Breadcrumb"><ol>${crumbs(page).map(([file, name], index, items) => `<li>${index === items.length - 1 ? `<span aria-current="page">${name}</span>` : `<a href="${file}">${name}</a>`}</li>`).join('')}</ol></nav>` : ''}
 ${page.body}
 </main>
-${footer()}
+${footer(page)}
 </body>
 </html>
 `.replace(/[\t ]+$/gm, '');
