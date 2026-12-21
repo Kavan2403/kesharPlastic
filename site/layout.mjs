@@ -45,7 +45,7 @@ function navigation(page) {
 }
 
 function logoLink(className, lazy = false) {
-  return `<a class="${className}" href="index.html" aria-label="Shree Keshar Plastic home"><span class="brand-logo"><img src="${business.logo.src}" alt="${escape(business.name)}" width="${business.logo.width}" height="${business.logo.height}" loading="${lazy ? 'lazy' : 'eager'}" decoding="async"></span></a>`;
+  return `<a class="${className}" href="index.html" aria-label="Shree Keshar Plastic home"><span class="brand-logo"><picture><source type="image/webp" srcset="${business.logo.display}"><img src="${business.logo.src}" alt="${escape(business.name)}" width="${business.logo.width}" height="${business.logo.height}" loading="${lazy ? 'lazy' : 'eager'}" decoding="async"></picture></span></a>`;
 }
 
 function header(page) {
@@ -96,8 +96,8 @@ export function renderPage(page) {
   <meta name="twitter:description" content="${escape(page.description)}">
   <meta name="twitter:image" content="${socialImage}">
   <meta name="twitter:image:alt" content="${escape(share.alt)}">
-  <link rel="icon" href="${business.logo.src}" type="image/png">
-  <link rel="apple-touch-icon" href="${business.logo.src}">
+  <link rel="icon" href="${business.logo.icon}" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="${business.logo.icon}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">

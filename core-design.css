@@ -139,6 +139,7 @@ body { background: #fff; }
 .cta-band .btn-outline { color: #e6f0f7; border-color: #6f8b9d; }
 .cta-band .btn-outline:hover { background: #294c64; }
 .site-footer { background: #0f2433; color: #c4d3de; border-top: 1px solid #3b53644d; }
+.footer-contact a { color: inherit; }
 .footer-nav h2 { color: #eff5f9; }
 .footer-brand p, .footer-brand address, .footer-bottom, .footer-nav a { color: #b3c6d4; }
 .footer-nav a:hover { color: #fff; }

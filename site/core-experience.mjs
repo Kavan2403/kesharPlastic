@@ -7,7 +7,7 @@ const quote = 'contact.html?product=cores#quote-form';
 export function coreScene(mode = 'hero') {
   return `<figure class="core-scene" data-core-scene="${mode}">
     <div class="core-stage"><span class="scene-index">SKP / MATERIAL STUDY</span>
-      <img class="core-poster" src="assets/core-study.svg" alt="Hollow black plastic core with Shree Keshar Plastic printed in white along its body" width="800" height="700" loading="${mode === 'story' ? 'lazy' : 'eager'}">
+      <img class="core-poster" src="assets/core-study.svg" alt="Hollow black plastic core with Shree Keshar Plastic printed in white along its body" width="800" height="700" ${mode === 'story' ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"'}>
       <canvas aria-hidden="true" role="group" aria-label="360 degree plastic core viewer" aria-describedby="core-help-${mode}"></canvas>
       <span class="scene-note">Custom diameter<br>Custom length</span><span class="scene-datum" aria-hidden="true">+<span>MADE TO YOUR REQUIREMENT</span>+</span>
     </div>
@@ -41,7 +41,7 @@ function applicationCards(detailed = false) {
 function coreIntro(detail = false) {
   return `<section class="core-hero"><div class="container core-hero-grid"><div class="core-hero-copy">
     <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> ${detail ? 'PLASTIC REPLACEMENT CORES' : 'CUSTOM PLASTIC CORE MANUFACTURER / AHMEDABAD'}</p>
-    <h1>${detail ? 'Your process.<br>Your dimensions.<br><span>Your plastic core.</span>' : 'Plastic cores.<br>Built around<br><span>your business.</span>'}</h1>
+    <h1>${detail ? 'Plastic cores.<br>For winding<br><span>and packaging.</span>' : 'Plastic cores.<br>Built around<br><span>your business.</span>'}</h1>
     <p class="core-lead">${detail ? 'Made-to-order plastic cores for winding, roll support and protective packaging. A considered replacement starts with the application, not just a diameter.' : 'For the material you wind. The rolls you handle. The products you protect. Made to your diameter, length and order requirements.'}</p>
     <div class="cta-row"><a class="btn btn-primary" href="${quote}">Discuss a core requirement <span aria-hidden="true">&#8599;</span></a><a class="btn btn-quiet" href="${detail ? '#core-specification' : '#core-story'}">${detail ? 'What to specify' : 'Explore the core'} <span aria-hidden="true">&#8595;</span></a></div>
     <div class="hero-contact"><a href="tel:${business.phone}">${business.phoneLabel}</a><span>Manufactured in Ahmedabad, India</span></div>

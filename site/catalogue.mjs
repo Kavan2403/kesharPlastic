@@ -12,7 +12,8 @@ export const business = {
   installationRadiusKm: 100,
   installationScope: ['Pipe supply', 'Trenching', 'Laying', 'Jointing', 'Testing', 'Backfilling'],
   profile: 'https://share.google/bCspryhj61rpTdYlm',
-  logo: { src: 'assets/brand/shree-keshar-plastic-logo.png', width: 1254, height: 1254 },
+  // display and icon are resized copies of the same artwork; src stays the owner's original file.
+  logo: { src: 'assets/brand/shree-keshar-plastic-logo.png', width: 1254, height: 1254, display: 'assets/brand/shree-keshar-plastic-logo-480.webp', icon: 'assets/brand/shree-keshar-plastic-icon-192.png' },
 };
 
 export const blackPipeSizes = [

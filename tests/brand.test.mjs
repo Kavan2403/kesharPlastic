@@ -19,8 +19,8 @@ test('all published page templates use the official logo in both navigation and 
     const logoImages = [...html.matchAll(/<img[^>]+src="assets\/brand\/shree-keshar-plastic-logo.png"[^>]*>/g)];
     assert.equal(logoImages.length, 2, page.file);
     for (const [match] of logoImages) assert.match(match, /alt="Shree Keshar Plastic"/);
-    assert.match(html, /<link rel="icon" href="assets\/brand\/shree-keshar-plastic-logo.png" type="image\/png">/);
-    assert.match(html, /<link rel="apple-touch-icon" href="assets\/brand\/shree-keshar-plastic-logo.png">/);
+    assert.match(html, /<link rel="icon" href="assets\/brand\/shree-keshar-plastic-icon-192.png" sizes="192x192" type="image\/png">/);
+    assert.match(html, /<link rel="apple-touch-icon" href="assets\/brand\/shree-keshar-plastic-icon-192.png">/);
     assert.doesNotMatch(html, /brand-mark|brand-copy|favicon\.svg/);
   }
 });

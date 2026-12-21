@@ -8,7 +8,7 @@ import './build-site.mjs';
 const root = path.resolve(fileURLToPath(new URL('../', import.meta.url)));
 const output = path.join(root, 'dist');
 const files = new Set([...pages.map(page => page.file), 'style.css', 'core-design.css', 'script.js', 'analytics.js',
-  'core-scene.js', 'core-geometry.mjs', 'sitemap.xml', 'robots.txt', business.logo.src]);
+  'core-scene.js', 'core-geometry.mjs', 'sitemap.xml', 'robots.txt', business.logo.src, business.logo.display, business.logo.icon]);
 for (const image of [...Object.values(images), ...Object.values(applicationImages)]) {
   for (const file of [image.src, image.small]) if (file?.startsWith('assets/')) files.add(file);
 }
