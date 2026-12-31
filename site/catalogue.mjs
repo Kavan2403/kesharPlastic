@@ -16,7 +16,7 @@ export const business = {
   logo: { src: 'assets/brand/shree-keshar-plastic-logo.png', width: 1254, height: 1254, display: 'assets/brand/shree-keshar-plastic-logo-480.webp', icon: 'assets/brand/shree-keshar-plastic-icon-192.png' },
 };
 
-// Owner-confirmed 31 December 2026. Wall thickness limits are not confirmed yet.
+// Owner-confirmed 31 December 2026. sizeRange is the inside diameter; outside diameter, wall and length vary by order.
 export const coreFacts = {
   material: 'semi-HDPE and recycled plastic',
   serviceLife: '8 to 12 months',
