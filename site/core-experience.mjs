@@ -1,5 +1,5 @@
 import { business, applicationImages } from './catalogue.mjs';
-import { closing, faq, section } from './components.mjs';
+import { actions, closing, faq, productCards, section } from './components.mjs';
 
 const coreUrl = 'paper-tube-replacement-pipes.html';
 const quote = 'contact.html?product=cores#quote-form';
@@ -43,7 +43,8 @@ function coreIntro(detail = false) {
     <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> ${detail ? 'PLASTIC REPLACEMENT CORES' : 'CUSTOM PLASTIC CORE MANUFACTURER / AHMEDABAD'}</p>
     <h1>${detail ? 'Plastic cores.<br>For winding<br><span>and packaging.</span>' : 'Plastic cores.<br>Built around<br><span>your business.</span>'}</h1>
     <p class="core-lead">${detail ? 'Made-to-order plastic cores for winding, roll support and protective packaging. A considered replacement starts with the application, not just a diameter.' : 'For the material you wind. The rolls you handle. The products you protect. Made to your diameter, length and order requirements.'}</p>
-    <div class="cta-row"><a class="btn btn-primary" href="${quote}">Discuss a core requirement <span aria-hidden="true">&#8599;</span></a><a class="btn btn-quiet" href="${detail ? '#core-specification' : '#core-story'}">${detail ? 'What to specify' : 'Explore the core'} <span aria-hidden="true">&#8595;</span></a></div>
+    ${detail ? `<div class="cta-row"><a class="btn btn-primary" href="${quote}">Discuss a core requirement <span aria-hidden="true">&#8599;</span></a><a class="btn btn-quiet" href="#core-specification">What to specify <span aria-hidden="true">&#8595;</span></a></div>` : `${actions()}
+    <p class="hero-pipes"><a href="#pipes">Black, PVC &amp; HDPE pipes <span aria-hidden="true">&#8595;</span></a></p>`}
     <div class="hero-contact"><a href="tel:${business.phone}">${business.phoneLabel}</a><span>Manufactured in Ahmedabad, India</span></div>
   </div>${coreScene('hero')}</div><div class="container core-hero-foot"><span>WINDING / ROLL SUPPORT / PROTECTIVE PACKAGING</span><a href="#${detail ? 'core-specification' : 'core-story'}">Scroll to explore <span aria-hidden="true">&#8595;</span></a></div></section>`;
 }
@@ -68,11 +69,11 @@ const story = `<section class="core-story section" id="core-story"><div class="c
 
 export const coreHome = coreIntro()
   + `<section class="application-strip" aria-label="Applications to discuss"><div class="container"><p>Made for your next requirement</p><ul><li>Insulator packaging</li><li>Tarpaulin</li><li>Woven sacks</li><li>Textiles</li></ul></div></section>`
+  + section('Black, PVC and HDPE pipes.', `${productCards(['black', 'pvc', 'hdpe'])}<p class="pipes-more"><a class="text-link" href="farm-pipeline-installation-ahmedabad.html">Farm pipeline installation within 100 km of Ahmedabad <span aria-hidden="true">&#8599;</span></a></p>`, { eyebrow: 'PIPES / AHMEDABAD', intro: 'We manufacture black pipes and supply PVC and HDPE pipes. Share the size and quantity you need.', id: 'pipes' })
   + story
   + section('Different businesses.<br>One well-considered core.', applicationCards(), { eyebrow: 'APPLICATIONS', intro: 'Choose the application closest to your work. We will start with the details that matter to your business.', tone: 'core-applications', id: 'applications' })
   + `<section class="section core-about"><div class="container two-col"><div><p class="eyebrow">SHREE KESHAR PLASTIC / AHMEDABAD</p><h2>A manufacturing business.<br>A direct conversation.</h2></div><div class="reading-copy"><p>We manufacture plastic replacement cores against business requirements for diameter, length and order quantity. Speak with us about your current paper core, winding setup or protective packaging requirement.</p><p>Our manufactured range also includes black pipes. PVC and HDPE are supplied separately, alongside complete farm pipeline installation.</p><a class="text-link" href="about.html">Get to know the company <span aria-hidden="true">&#8599;</span></a></div></div></section>`
   + section('From your requirement<br>to a clear conversation.', orderSteps(), { eyebrow: 'HOW TO START', intro: 'You do not need a finished technical brief to get in touch. Start with the application and the dimensions you know.', id: 'how-to-order' })
-  + otherOfferings()
   + closing('Let\'s talk about your next core.', 'Share your application, dimensions and quantity. We will discuss the requirement directly with you.', 'cores');
 
 export const coreProduct = coreIntro(true)

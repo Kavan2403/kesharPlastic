@@ -4,9 +4,11 @@
   var key = 'skp-privacy-v1';
   var permitted = false;
   var loaded = false;
+  var decided = false;
   var production = /^(www\.)?shreekesharplastic\.com$/.test(location.hostname);
   var panel = document.getElementById('privacy-choices');
   var openButton = document.getElementById('privacy-open');
+  var state = document.getElementById('privacy-state');
   var previousFocus;
   if (!panel || !openButton) return;
 
@@ -28,6 +30,7 @@
 
   function apply(allow) {
     permitted = allow;
+    state.textContent = 'Analytics is ' + (allow ? 'on' : 'off') + ' in this browser.';
     window['ga-disable-' + id] = !allow;
     window.gtag('consent', 'update', { analytics_storage: allow ? 'granted' : 'denied',
       ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
@@ -64,6 +67,7 @@
   panel.querySelectorAll('[data-analytics-choice]').forEach(function (button) {
     button.addEventListener('click', function () {
       var allow = button.dataset.analyticsChoice === 'allow';
+      decided = true;
       apply(allow);
       try { localStorage.setItem(key, JSON.stringify({ analytics: allow, time: Date.now() })); }
       catch (_) { /* A blocked store affects persistence, never access to the website. */ }
@@ -79,12 +83,21 @@
     panel.querySelector('button').focus();
   });
   var saved = null;
-  try { saved = JSON.parse(localStorage.getItem(key)); } catch (_) { /* Start with no consent. */ }
-  if (saved && typeof saved.analytics === 'boolean' && Date.now() - saved.time >= 0 && Date.now() - saved.time < 180 * 86400000) apply(saved.analytics);
-  else panel.hidden = false;
+  try { saved = JSON.parse(localStorage.getItem(key)); } catch (_) { /* No saved choice. */ }
+  // Turning analytics off never expires; turning it on lasts 180 days.
+  if (saved && (saved.analytics === false || (saved.analytics === true && Date.now() - saved.time >= 0 && Date.now() - saved.time < 180 * 86400000))) {
+    decided = true;
+    apply(saved.analytics);
+  } else if (production && !navigator.globalPrivacyControl) {
+    // No pop-up: on by default for visitors in India, off everywhere else or if the country is unknown.
+    fetch('/cdn-cgi/trace').then(function (response) { return response.ok ? response.text() : ''; }).then(function (text) {
+      if (!decided && /^loc=IN$/m.test(text)) apply(true);
+    }).catch(function () { /* Unknown country: analytics stays off. */ });
+  }
   window.addEventListener('storage', function (event) {
     if (event.key !== key && event.key !== null) return;
     var value = null;
+    decided = true;
     try { value = JSON.parse(event.newValue); } catch (_) { /* Invalid choice means denied. */ }
     apply(value?.analytics === true && Date.now() - value.time >= 0 && Date.now() - value.time < 180 * 86400000);
   });

@@ -4,26 +4,63 @@ import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 
 const source = await readFile(new URL('../analytics.js', import.meta.url), 'utf8');
-function harness({ host = 'shreekesharplastic.com', saved = null } = {}) {
+const settle = () => new Promise(resolve => setImmediate(resolve));
+function harness({ host = 'shreekesharplastic.com', saved = null, country = 'IN', gpc = false } = {}) {
+  const requests = [];
+  const state = { textContent: '' };
   const scripts = [];
   const listeners = {};
   const buttons = ['reject', 'allow'].map(choice => ({ dataset: { analyticsChoice: choice },
     addEventListener(_, handler) { this.click = handler; }, focus() {} }));
   const panel = { hidden: true, querySelectorAll: () => buttons, querySelector: () => buttons[0] };
   const opener = { hidden: true, addEventListener(_, handler) { this.click = handler; }, focus() {} };
-  const document = { getElementById: id => id === 'privacy-choices' ? panel : opener,
+  const document = { getElementById: id => ({ 'privacy-choices': panel, 'privacy-state': state })[id] || opener,
     body: { dataset: { page: 'contact.html' } }, cookie: '', referrer: 'https://example.org/?private=hidden',
     createElement: () => ({}), head: { appendChild: node => scripts.push(node) } };
   const window = { addEventListener: (event, handler) => { listeners[event] = handler; } };
   const stored = new Map(saved ? [['skp-privacy-v1', JSON.stringify(saved)]] : []);
-  runInNewContext(source, { window, document, location: { hostname: host, origin: 'https://' + host, pathname: '/contact.html', search: '?phone=123' }, URL, Date,
+  const fetch = async url => { requests.push(url); if (!country) throw new Error('offline'); return { ok: true, text: async () => `fl=1\nloc=${country}\ntls=TLSv1.3\n` }; };
+  runInNewContext(source, { window, document, fetch, navigator: { globalPrivacyControl: gpc }, location: { hostname: host, origin: 'https://' + host, pathname: '/contact.html', search: '?phone=123' }, URL, Date,
     localStorage: { getItem: key => stored.get(key) || null, setItem: (key, value) => stored.set(key, value) } });
-  return { window, scripts, panel, buttons, stored, listeners, events: () => window.dataLayer.map(entry => Array.from(entry)) };
+  return { window, state, requests, scripts, panel, buttons, stored, listeners, events: () => window.dataLayer.map(entry => Array.from(entry)) };
 }
 
-test('no analytics requests or events before consent or after rejection', () => {
+test('visitors in India are measured by default and never see a pop-up', async () => {
   const h = harness();
-  assert.equal(h.panel.hidden, false);
+  await settle();
+  assert.equal(h.panel.hidden, true);
+  assert.equal(h.scripts.length, 1);
+  assert.match(h.state.textContent, /is on/);
+  assert.equal(h.stored.size, 0);
+  h.window.skpAnalytics.track('phone_call_click', 'black');
+  assert.equal(h.events().some(event => event[1] === 'phone_call_click'), true);
+});
+
+test('analytics stays off, without a pop-up, abroad, when the country is unknown or with GPC', async () => {
+  for (const options of [{ country: 'GB' }, { country: 'DE' }, { country: 'US' }, { country: '' }, { gpc: true }]) {
+    const h = harness(options);
+    await settle();
+    assert.equal(h.panel.hidden, true);
+    assert.equal(h.scripts.length, 0);
+    h.window.skpAnalytics.track('phone_call_click', 'black');
+    assert.equal(h.events().some(event => event[0] === 'event'), false);
+  }
+});
+
+test('turning analytics off wins over the country check and never expires', async () => {
+  const quick = harness();
+  quick.buttons[0].click();
+  await settle();
+  assert.equal(quick.scripts.length, 0);
+  const old = harness({ saved: { analytics: false, time: 0 } });
+  await settle();
+  assert.equal(old.scripts.length, 0);
+  assert.equal(old.requests.length, 0);
+});
+
+test('no analytics requests or events before the country is known or after rejection', () => {
+  const h = harness();
+  assert.equal(h.panel.hidden, true);
   h.window.skpAnalytics.track('generate_lead', 'cores');
   assert.equal(h.scripts.length, 0);
   assert.equal(h.events().some(event => event[0] === 'event'), false);
@@ -70,13 +107,15 @@ test('withdrawal and cross-tab rejection stop future custom events', () => {
   assert.equal(h.window['ga-disable-G-08GTRQQTFK'], true);
 });
 
-test('local previews never load GA4 even after permission; expired consent is not reused', () => {
+test('local previews never load GA4 even after permission; expired consent is not reused abroad', async () => {
   const local = harness({ host: 'localhost' });
   local.buttons[1].click();
   local.window.skpAnalytics.track('generate_lead', 'cores');
   assert.equal(local.scripts.length, 0);
   assert.equal(local.events().some(event => event[0] === 'event'), false);
-  const expired = harness({ saved: { analytics: true, time: 0 } });
+  assert.equal(local.requests.length, 0);
+  const expired = harness({ country: 'GB', saved: { analytics: true, time: 0 } });
+  await settle();
   assert.equal(expired.scripts.length, 0);
-  assert.equal(expired.panel.hidden, false);
+  assert.equal(expired.panel.hidden, true);
 });

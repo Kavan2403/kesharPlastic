@@ -34,6 +34,12 @@ body { background: #fff; }
 .status-dot { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #36739a; vertical-align: 1px; }
 .core-lead { max-width: 42ch; font-size: 17px; line-height: 1.7; color: var(--muted); margin-top: 24px; }
 .core-hero .cta-row { margin-top: 26px; gap: 10px 16px; }
+.hero-pipes { margin-top: 14px; font-size: 15px; }
+.hero-pipes a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #174e77; font-weight: 600; }
+.hero-pipes + .hero-contact { margin-top: 12px; }
+.pipes-more { margin-top: 18px; }
+@media (min-width: 900px) { #pipes .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 379px) { .hero-pipes { font-size: 13px; } .hero-pipes a { gap: 5px; } }
 .hero-contact { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 26px; font-size: 12px; color: var(--muted); }
 .hero-contact a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .core-hero-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .04em; color: #607483; }
