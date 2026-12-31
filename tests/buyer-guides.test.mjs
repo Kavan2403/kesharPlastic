@@ -29,3 +29,11 @@ test('each section heading appears once per page', () => {
     assert.equal(new Set(headings).size, headings.length, page.file);
   }
 });
+
+test('paper core buyers get an honest comparison for every application', () => {
+  const cores = body('paper-tube-replacement-pipes.html');
+  assert.equal((cores.match(/Why plastic instead of a paper core\?/g) || []).length, 4);
+  assert.equal((cores.match(/Paper is still fine for/g) || []).length, 4);
+  assert.match(cores, /No\. We do not make paper cores or paper tubes/);
+  assert.match(cores, /<th scope="row">3-inch core<\/th><td>76\.2 mm<\/td>/);
+});
