@@ -16,6 +16,12 @@ export const business = {
   logo: { src: 'assets/brand/shree-keshar-plastic-logo.png', width: 1254, height: 1254, display: 'assets/brand/shree-keshar-plastic-logo-480.webp', icon: 'assets/brand/shree-keshar-plastic-icon-192.png' },
 };
 
+// Owner-confirmed 31 December 2026. Sizes and wall limits for cores are not confirmed yet.
+export const coreFacts = {
+  material: 'semi-HDPE and recycled plastic',
+  serviceLife: '8 to 12 months',
+};
+
 export const blackPipeSizes = [
   { inches: 2, maxLength: '100 metres', format: 'Continuous coil' },
   { inches: 3, maxLength: '100 metres', format: 'Continuous coil' },
@@ -50,7 +56,7 @@ export const applicationImages = {
 };
 
 export const products = [
-  { id: 'cores', name: 'Plastic Replacement Cores', file: 'paper-tube-replacement-pipes.html', role: 'Made to order', image: 'coreStudy', text: 'Manufactured to your diameter, length and order requirements.', bullets: ['Fabric and tarpaulin winding', 'Woven-fabric roll requirements', 'Protective and export packaging'], cta: 'Discuss a custom core' },
+  { id: 'cores', name: 'Plastic Replacement Cores', file: 'paper-tube-replacement-pipes.html', role: 'Made to order', image: 'coreStudy', text: 'Manufactured to your diameter, length and order requirements.', bullets: ['Fabric and tarpaulin winding', 'Woven sacks, film, tape and labels', 'Protective and export packaging'], cta: 'Discuss a custom core' },
   { id: 'black', name: 'Black Pipes', file: 'black-pipes-manufacturer.html', role: 'Manufactured by us', image: 'blackRoll', text: 'OD-based inch trade sizes for dimension-led OEM and industrial enquiries.', bullets: ['2, 3, 4, 5, 6, 8 and 10-inch sizes', '2, 3 and 4-inch coils up to 100 m', '5, 6, 8 and 10-inch lengths up to 20 ft'], cta: 'View black pipe sizes' },
   { id: 'pvc', name: 'PVC Pipes', file: 'pvc-pipes-ahmedabad.html', role: 'Traded / supplied', image: 'pvc', text: 'PVC supply across sizes for farm, contractor and project requirements.', bullets: ['Share size, class and quantity', 'Confirm availability before ordering', 'Material and installation enquiries'], cta: 'Explore PVC supply' },
   { id: 'hdpe', name: 'HDPE Pipes', file: 'hdpe-pipes-ahmedabad.html', role: 'Traded / supplied', image: 'hdpe', text: 'HDPE pipes supplied in all sizes and lengths for farm, contractor and project requirements.', bullets: ['All sizes and lengths', 'Coils and straight lengths', 'Share grade or pressure class'], cta: 'Explore HDPE supply' },

@@ -37,3 +37,10 @@ test('paper core buyers get an honest comparison for every application', () => {
   assert.match(cores, /No\. We do not make paper cores or paper tubes/);
   assert.match(cores, /<th scope="row">3-inch core<\/th><td>76\.2 mm<\/td>/);
 });
+
+test('owner-confirmed core facts are stated the same way everywhere', () => {
+  const cores = body('paper-tube-replacement-pipes.html');
+  assert.equal((cores.match(/8 to 12 months/g) || []).length, 3);
+  assert.equal((cores.match(/semi-HDPE and recycled plastic/g) || []).length, 2);
+  assert.match(cores, /We make cores for film, tape and label rolls/);
+});
