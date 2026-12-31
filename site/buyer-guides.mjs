@@ -1,5 +1,5 @@
 import { business, coreFacts } from './catalogue.mjs';
-import { panels, quoteUrl, section } from './components.mjs';
+import { media, panels, quoteUrl, section } from './components.mjs';
 
 // Answers to the questions buyers actually search for. General pipe facts only:
 // owner-specific ranges, prices and grades belong in catalogue.mjs once confirmed.
@@ -80,7 +80,11 @@ export const farmCost = section('What affects the cost of an underground farm pi
 const coreQuote = 'contact.html?product=cores#quote-form';
 
 // Trade name in inches -> exact inside diameter in mm.
-export const coreBores = [1, 1.5, 2, 3, 4, 6];
+export const coreBores = [3, 4, 5, 6, 8];
+
+export const corePhotos = `<div class="gallery-grid"><article>${media('paperCoreRoll')}<h3>Paper core: pressed flat</h3><p>This core has lost its round shape inside the roll. A flat core will not go back on a shaft easily, and the layers around it have moved too.</p></article><article>${media('plasticCoreRoll')}<h3>Plastic core: still round</h3><p>This core has kept its round opening in a stacked roll, so a shaft can still go through it.</p></article></div><p class="data-note">Photos of two different tarpaulin rolls, not a laboratory test. Results depend on the core wall, roll weight and storage.</p>`;
+
+export const coreProof = section('See the difference in a tarpaulin roll.', corePhotos, { eyebrow: 'Real photos', intro: 'Same trade, same kind of roll. One has a paper core and the other has a plastic core.', tone: 'muted-section', id: 'paper-vs-plastic-photos' });
 
 export const coreComparison = section('Paper core or plastic core?', dataTable('Paper core compared with plastic core for winding and packing', ['Compare', 'Paper core', 'Plastic core'], [
     ['Moisture', 'Absorbs moisture, which can change its size and weaken it', 'Does not soften in rain or humid storage'],
@@ -103,4 +107,4 @@ export const coreCost = section('Is a plastic core cheaper than a paper core?', 
 
 export const coreNames = section('Match your present paper core size.', `<div class="two-col"><div>${dataTable('Core inside diameter: inches to mm', ['Core name', 'Exact inside diameter'],
     coreBores.map(size => [`${size}-inch core`, `${(size * 25.4).toFixed(1)} mm`]),
-    'Exact conversion, not a stock list. Actual cores have a small clearance, so measure yours.')}</div><div class="reading-copy core-list" id="plastic-core-pipe"><p>A &#8220;3-inch paper core&#8221; is named by its <strong>inside</strong> diameter, because that is the part that fits the shaft. To replace it, measure:</p><ol><li>Inside diameter, at both ends</li><li>Outside diameter</li><li>Full length</li></ol><p>Tell us the roll weight as well. A plastic core does not always need the same wall as your paper core.</p><p>You may know the product as a paper pipe, paper tube, core pipe, winding core or roll core. The name matters less than these measurements.</p></div></div>`, { eyebrow: 'Sizes', tone: 'muted-section', id: 'paper-core-size' });
+    `We make plastic cores from ${coreFacts.sizeRange}. These are exact conversions; actual cores have a small clearance, so measure yours and ask about sizes in between.`)}</div><div class="reading-copy core-list" id="plastic-core-pipe"><p>A &#8220;3-inch paper core&#8221; is named by its <strong>inside</strong> diameter, because that is the part that fits the shaft. To replace it, measure:</p><ol><li>Inside diameter, at both ends</li><li>Outside diameter</li><li>Full length, which we make to your requirement</li></ol><p>Tell us the roll weight as well. A plastic core does not always need the same wall as your paper core.</p><p>You may know the product as a paper pipe, paper tube, core pipe, winding core or roll core. The name matters less than these measurements.</p></div></div>`, { eyebrow: 'Sizes', tone: 'muted-section', id: 'paper-core-size' });

@@ -16,10 +16,11 @@ export const business = {
   logo: { src: 'assets/brand/shree-keshar-plastic-logo.png', width: 1254, height: 1254, display: 'assets/brand/shree-keshar-plastic-logo-480.webp', icon: 'assets/brand/shree-keshar-plastic-icon-192.png' },
 };
 
-// Owner-confirmed 31 December 2026. Sizes and wall limits for cores are not confirmed yet.
+// Owner-confirmed 31 December 2026. Wall thickness limits are not confirmed yet.
 export const coreFacts = {
   material: 'semi-HDPE and recycled plastic',
   serviceLife: '8 to 12 months',
+  sizeRange: '3 inch to 8 inch',
 };
 
 export const blackPipeSizes = [
@@ -39,6 +40,9 @@ export const images = {
   pvc: { src: 'assets/pvc/pvc-pipe-sizes.webp', small: 'assets/pvc/pvc-pipe-sizes-700.webp', width: 1200, height: 900, alt: 'Five grey PVC pipes arranged from small to large diameter', caption: 'PVC product reference; supplied, not manufactured by us' },
   pvcShare: { src: 'assets/pvc/pvc-share.jpg', width: 1200, height: 900, alt: 'Five grey PVC pipes arranged from small to large diameter' },
   hdpe: { src: 'assets/hdpe/hdpe-pipe-sizes.webp', small: 'assets/hdpe/hdpe-pipe-sizes-700.webp', width: 1200, height: 900, alt: 'Five black HDPE pipes with blue stripes, arranged from small to large diameter', caption: 'HDPE product reference; supplied, not manufactured by us' },
+  // Owner's photographs of two different rolls; customer label details cropped or blurred.
+  paperCoreRoll: { src: 'assets/core-photos/tarpaulin-paper-core.webp', small: 'assets/core-photos/tarpaulin-paper-core-480.webp', smallWidth: 480, width: 700, height: 700, alt: 'Paper core pressed flat into an oval inside a tarpaulin roll', caption: 'Real photo of a paper core in a tarpaulin roll. Label details hidden.' },
+  plasticCoreRoll: { src: 'assets/core-photos/tarpaulin-plastic-core.webp', small: 'assets/core-photos/tarpaulin-plastic-core-480.webp', smallWidth: 480, width: 700, height: 700, alt: 'Round black plastic core inside a blue tarpaulin roll', caption: 'Real photo of a plastic core in a tarpaulin roll.' },
   hdpeCoil: { src: 'assets/hdpe/hdpe-pipe-coil.webp', small: 'assets/hdpe/hdpe-pipe-coil-700.webp', width: 1200, height: 900, alt: 'Coil of black HDPE pipe with blue stripes, strapped and resting on wooden blocks', caption: 'HDPE product reference; supplied, not manufactured by us' },
   hdpeStack: { src: 'assets/hdpe/hdpe-pipes-stacked.webp', small: 'assets/hdpe/hdpe-pipes-stacked-700.webp', width: 1200, height: 900, alt: 'Stack of large-diameter black HDPE pipes with blue stripes on timber supports', caption: 'HDPE product reference; supplied, not manufactured by us' },
   hdpeShare: { src: 'assets/hdpe/hdpe-share.jpg', width: 1200, height: 900, alt: 'Five black HDPE pipes with blue stripes, arranged from small to large diameter' },
@@ -56,7 +60,7 @@ export const applicationImages = {
 };
 
 export const products = [
-  { id: 'cores', name: 'Plastic Replacement Cores', file: 'paper-tube-replacement-pipes.html', role: 'Made to order', image: 'coreStudy', text: 'Manufactured to your diameter, length and order requirements.', bullets: ['Fabric and tarpaulin winding', 'Woven sacks, film, tape and labels', 'Protective and export packaging'], cta: 'Discuss a custom core' },
+  { id: 'cores', name: 'Plastic Replacement Cores', file: 'paper-tube-replacement-pipes.html', role: 'Made to order', image: 'coreStudy', text: 'Made in 3-inch to 8-inch sizes, with the length made to your requirement.', bullets: ['Fabric and tarpaulin winding', 'Woven sacks, film, tape and labels', 'Protective and export packaging'], cta: 'Discuss a custom core' },
   { id: 'black', name: 'Black Pipes', file: 'black-pipes-manufacturer.html', role: 'Manufactured by us', image: 'blackRoll', text: 'OD-based inch trade sizes for dimension-led OEM and industrial enquiries.', bullets: ['2, 3, 4, 5, 6, 8 and 10-inch sizes', '2, 3 and 4-inch coils up to 100 m', '5, 6, 8 and 10-inch lengths up to 20 ft'], cta: 'View black pipe sizes' },
   { id: 'pvc', name: 'PVC Pipes', file: 'pvc-pipes-ahmedabad.html', role: 'Traded / supplied', image: 'pvc', text: 'PVC supply across sizes for farm, contractor and project requirements.', bullets: ['Share size, class and quantity', 'Confirm availability before ordering', 'Material and installation enquiries'], cta: 'Explore PVC supply' },
   { id: 'hdpe', name: 'HDPE Pipes', file: 'hdpe-pipes-ahmedabad.html', role: 'Traded / supplied', image: 'hdpe', text: 'HDPE pipes supplied in all sizes and lengths for farm, contractor and project requirements.', bullets: ['All sizes and lengths', 'Coils and straight lengths', 'Share grade or pressure class'], cta: 'Explore HDPE supply' },

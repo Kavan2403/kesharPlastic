@@ -1,5 +1,5 @@
 import { business, applicationImages, coreFacts } from './catalogue.mjs';
-import { coreComparison, coreCost, coreFilm, coreNames, coreSwitch } from './buyer-guides.mjs';
+import { coreComparison, coreCost, coreFilm, coreNames, coreProof, coreSwitch } from './buyer-guides.mjs';
 import { actions, closing, faq, productCards, section } from './components.mjs';
 
 const coreUrl = 'paper-tube-replacement-pipes.html';
@@ -47,8 +47,8 @@ function coreIntro(detail = false) {
   return `<section class="core-hero"><div class="container core-hero-grid"><div class="core-hero-copy">
     <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> ${detail ? 'PLASTIC CORES TO REPLACE PAPER CORES &amp; TUBES' : 'CUSTOM PLASTIC CORE MANUFACTURER / AHMEDABAD'}</p>
     <h1>${detail ? 'Plastic cores.<br>For winding<br><span>and packaging.</span>' : 'Plastic cores.<br>Built around<br><span>your business.</span>'}</h1>
-    <p class="core-lead">${detail ? 'Using paper cores that get damp, bend or need replacing after every roll? We make plastic core pipes in Ahmedabad to your size, for tarpaulin, fabric, woven-sack rolls and insulator packing.' : 'For the material you wind. The rolls you handle. The products you protect. Made to your diameter, length and order requirements.'}</p>
-    ${detail ? `<div class="cta-row"><a class="btn btn-primary" href="${quote}">Discuss a core requirement <span aria-hidden="true">&#8599;</span></a><a class="btn btn-quiet" href="#paper-core-vs-plastic-core">Compare with paper core <span aria-hidden="true">&#8595;</span></a></div>` : `${actions()}
+    <p class="core-lead">${detail ? 'Using paper cores that get damp, bend or need replacing after every roll? We make plastic core pipes in Ahmedabad from 3 inch to 8 inch, in the length you need, for tarpaulin, fabric, woven-sack rolls and insulator packing.' : 'For the material you wind. The rolls you handle. The products you protect. Made to your diameter, length and order requirements.'}</p>
+    ${detail ? `<div class="cta-row"><a class="btn btn-primary" href="${quote}">Discuss a core requirement <span aria-hidden="true">&#8599;</span></a><a class="btn btn-quiet" href="#paper-vs-plastic-photos">Compare with paper core <span aria-hidden="true">&#8595;</span></a></div>` : `${actions()}
     <p class="hero-pipes"><a href="#pipes">Black, PVC &amp; HDPE pipes <span aria-hidden="true">&#8595;</span></a></p>`}
     <div class="hero-contact"><a href="tel:${business.phone}">${business.phoneLabel}</a><span>Manufactured in Ahmedabad, India</span></div>
   </div>${coreScene('hero')}</div><div class="container core-hero-foot"><span>WINDING / ROLL SUPPORT / PROTECTIVE PACKAGING</span><a href="#${detail ? 'core-specification' : 'core-story'}">Scroll to explore <span aria-hidden="true">&#8595;</span></a></div></section>`;
@@ -82,21 +82,22 @@ export const coreHome = coreIntro()
   + closing('Let\'s talk about your next core.', 'Share your application, dimensions and quantity. We will discuss the requirement directly with you.', 'cores');
 
 export const coreProduct = coreIntro(true)
+  + coreProof
   + coreComparison
   + section('Where a plastic core works better.', applicationCards(true, true), { eyebrow: 'APPLICATION-SPECIFIC CONVERSATIONS', intro: 'Each trade damages a paper core in a different way. Find yours, and see when paper is still the right choice.', tone: 'core-applications', id: 'applications' })
   + coreSwitch
   + coreFilm
   + coreCost
   + coreNames
-  + section('A specification, not a guess.', `<div class="specification-grid"><div class="spec-heading"><h3>Five details.<br>A useful starting point.</h3><p>These are quotation inputs, not a published stock-size list. Core dimensions are made to order.</p><a class="text-link" href="${quote}">Share a drawing or requirement &#8599;</a></div><dl class="core-spec-list"><div><dt>Inside diameter</dt><dd>The opening that fits your shaft, chuck or packed item.</dd></div><div><dt>Outside diameter &amp; wall</dt><dd>The external dimension and wall requirement for the intended application.</dd></div><div><dt>Material</dt><dd>We use semi-HDPE and recycled plastic. Tell us if your work needs a certain material.</dd></div><div><dt>Finished length</dt><dd>The core length, units and any cut-length tolerance you require.</dd></div><div><dt>Quantity &amp; application</dt><dd>How many you need, what they will do and where they need to go.</dd></div></dl></div>`, { eyebrow: 'THE BUYING BRIEF', id: 'core-specification' })
+  + section('A specification, not a guess.', `<div class="specification-grid"><div class="spec-heading"><h3>Five details.<br>A useful starting point.</h3><p>We make cores from 3 inch to 8 inch, with length to your requirement. Send these details for a quote.</p><a class="text-link" href="${quote}">Share a drawing or requirement &#8599;</a></div><dl class="core-spec-list"><div><dt>Inside diameter</dt><dd>The opening that fits your shaft, chuck or packed item.</dd></div><div><dt>Outside diameter &amp; wall</dt><dd>The external dimension and wall requirement for the intended application.</dd></div><div><dt>Material</dt><dd>We use semi-HDPE and recycled plastic. Tell us if your work needs a certain material.</dd></div><div><dt>Finished length</dt><dd>The core length, units and any cut-length tolerance you require.</dd></div><div><dt>Quantity &amp; application</dt><dd>How many you need, what they will do and where they need to go.</dd></div></dl></div>`, { eyebrow: 'THE BUYING BRIEF', id: 'core-specification' })
   + section('Not sure plastic is right?<br>Try before a repeat order.', `<div class="guidance-panel"><p>Send a photo, the size or a sample of your present paper core, and tell us what goes wrong with it. We will discuss whether a plastic core can help. Check the fit, winding and handling on your own machine before you order in quantity.</p><a class="text-link" href="${quote}">Discuss a paper core replacement</a></div>`)
   + faq([
     ['Are you a paper core manufacturer in Ahmedabad?', 'No. We do not make paper cores or paper tubes. We make plastic cores in Ahmedabad that can replace them when the core must handle moisture, rough use or repeated winding.'],
-    ['Can a plastic core replace a 3-inch paper core?', 'Yes, when the inside diameter, length and wall suit your shaft and roll. A 3-inch core is about 76 mm inside. Measure your present core and share the roll weight, and we will confirm whether we can make it.'],
+    ['Can a plastic core replace a 3-inch paper core?', 'Yes, when the inside diameter, length and wall suit your shaft and roll. A 3-inch core is about 76 mm inside. We make cores from 3 inch to 8 inch, so measure your present core and share the roll weight with your enquiry.'],
     ['How long does a plastic core last?', `Usually about ${coreFacts.serviceLife}, depending on usage. Roll weight, wall, temperature and handling all make a difference. Check each core for cracks, bends and end damage before using it again.`],
     ['What are your plastic cores made from?', `We make cores from ${coreFacts.material}. If your buyer or tender asks for a certain material, or does not allow recycled plastic, tell us before you order.`],
     ['Can plastic cores be used for film, tape or label rolls?', 'Yes. We make cores for film, tape and label rolls. Send the inside diameter, outside diameter, length and tolerance you need.'],
-    ['Can you make cores to our diameter and length?', 'Yes. We manufacture based on the business requirement and order. Share the inside and outside diameters, wall requirement, length, quantity and application so feasibility can be discussed.'],
+    ['Can you make cores to our diameter and length?', `Yes. We make plastic cores from ${coreFacts.sizeRange}, and the length is made to your requirement. Share the inside and outside diameters, wall, length, quantity and application.`],
     ['Do you supply tubes for insulator export packaging?', 'Protective packaging for insulators is an application to discuss with us. Share component dimensions, clearance, cushioning, closure and transport requirements. These tubes are packaging components, not electrical insulators; suitability depends on the complete packing design.'],
     ['Can you replace the paper cores used on our line?', 'Send the existing core measurements, machine-fit requirements and the problem you want to address. The replacement specification and suitability need to be discussed for your process.'],
     ['What are your minimum order and lead time?', 'Quantity, specification and delivery requirements are discussed with the quotation. No fixed minimum order or production lead time is published here.'],

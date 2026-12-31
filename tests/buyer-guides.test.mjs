@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { inches, metricSizes, pvcClasses } from '../site/buyer-guides.mjs';
+import { stat } from 'node:fs/promises';
+import { images } from '../site/catalogue.mjs';
 import { pages } from '../site/pages.mjs';
 
 const body = file => pages.find(page => page.file === file).body;
@@ -43,4 +45,14 @@ test('owner-confirmed core facts are stated the same way everywhere', () => {
   assert.equal((cores.match(/8 to 12 months/g) || []).length, 3);
   assert.equal((cores.match(/semi-HDPE and recycled plastic/g) || []).length, 2);
   assert.match(cores, /We make cores for film, tape and label rolls/);
+});
+
+test('real core photos stay light and are shown without customer names', async () => {
+  const cores = body('paper-tube-replacement-pipes.html');
+  for (const key of ['paperCoreRoll', 'plasticCoreRoll']) {
+    assert.ok(cores.includes(images[key].src));
+    for (const file of [images[key].src, images[key].small]) assert.ok((await stat(new URL('../' + file, import.meta.url))).size < 100_000);
+  }
+  for (const page of pages) assert.doesNotMatch(page.body, /golden bird/i);
+  assert.match(cores, /We make plastic cores from 3 inch to 8 inch/);
 });
