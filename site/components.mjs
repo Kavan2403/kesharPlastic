@@ -32,21 +32,13 @@ export function media(key, eager = false) {
   </figure>`;
 }
 
-export function supplyTile() {
-  return `<div class="supply-tile" role="img" aria-label="HDPE supply enquiry: specify size, class and quantity">
-    <span class="pipe-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
-    <strong>HDPE supply</strong><span>Size / Class / Quantity</span>
-    <small>Supplied to your requirement</small>
-  </div>`;
-}
-
 export function hero({ eyebrow, title, text, image, type = '', badges = [], home = false }) {
   return `<section class="section ${home ? 'hero' : 'page-hero'}"><div class="container hero-grid${image ? '' : ' text-hero'}">
     <div class="hero-copy"><p class="eyebrow">${escape(eyebrow)}</p><h1>${title}</h1><p class="hero-intro">${text}</p>
       ${actions(type)}
       ${badges.length ? `<ul class="hero-facts">${badges.map(badge => `<li>${escape(badge)}</li>`).join('')}</ul>` : ''}
     </div>
-    ${image ? (image === 'hdpe' ? supplyTile() : media(image, true)) : ''}
+    ${image ? media(image, true) : ''}
   </div></section>`;
 }
 
@@ -73,7 +65,7 @@ export function productCards(ids = products.map(product => product.id)) {
   return `<div class="product-grid">${ids.map(id => {
     const product = products.find(item => item.id === id);
     return `<article class="product-card">
-      <a class="card-media${product.image === 'core' ? ' illustration' : ''}" href="${product.file}" aria-label="${product.name} details">${product.image ? picture(product.image) : supplyTile()}</a>
+      <a class="card-media${product.image === 'core' ? ' illustration' : ''}" href="${product.file}" aria-label="${product.name} details">${picture(product.image)}</a>
       <div class="card-body"><span class="role-label">${product.role}</span><h3><a href="${product.file}">${product.name}</a></h3><p>${product.text}</p>${list(product.bullets)}<a class="text-link" href="${product.file}">${product.cta} <span aria-hidden="true">&#8594;</span></a></div>
     </article>`;
   }).join('')}</div>`;
