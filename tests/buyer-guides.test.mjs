@@ -37,7 +37,7 @@ test('paper core buyers get an honest comparison for every application', () => {
   assert.equal((cores.match(/Why plastic instead of a paper core\?/g) || []).length, 4);
   assert.equal((cores.match(/Paper is still fine for/g) || []).length, 4);
   assert.match(cores, /No\. We do not make paper cores or paper tubes/);
-  assert.match(cores, /<th scope="row">3-inch core<\/th><td>76\.2 mm<\/td>/);
+  assert.match(cores, /<th scope="row">3 inch<\/th><td>76\.2 mm<\/td>/);
 });
 
 test('owner-confirmed core facts are stated the same way everywhere', () => {
@@ -54,5 +54,6 @@ test('real core photos stay light and are shown without customer names', async (
     for (const file of [images[key].src, images[key].small]) assert.ok((await stat(new URL('../' + file, import.meta.url))).size < 100_000);
   }
   for (const page of pages) assert.doesNotMatch(page.body, /golden bird/i);
-  assert.match(cores, /We make plastic cores from 3 inch to 8 inch/);
+  assert.match(cores, /We make plastic cores from 3 inch to 8 inch outside diameter/);
+  for (const page of pages) assert.doesNotMatch(page.body, /8 inch inside diameter/);
 });
